@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Era do Gelo | Estação de Açaí e Sucos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --roxo-acai: #4A154B;
+            --roxo-escuro: #2E0B2F;
+            --laranja-suco: #FF7A00;
+            --verde-fresco: #2E7D32;
+            --fundo-claro: #FAFAFA;
+            --texto-escuro: #222222;
+            --texto-suave: #555555;
+            --branco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--texto-escuro);
+            background-color: var(--fundo-claro);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Navegação */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--roxo-acai);
+            text-decoration: none;
+            word-spacing: -0.15em;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--laranja-suco);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--texto-escuro);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--laranja-suco);
+        }
+
+        .btn-nav {
+            background-color: var(--roxo-acai);
+            color: var(--branco) !important;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: background 0.3s !important;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--laranja-suco) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(rgba(46, 11, 47, 0.76), rgba(46, 11, 47, 0.85)), 
+                        url('https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: var(--branco);
+            padding: 110px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            color: #EAEAEA;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 32px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-acai {
+            background-color: var(--laranja-suco);
+            color: var(--branco);
+        }
+
+        .btn-secundario {
+            background-color: var(--branco);
+            color: var(--roxo-acai);
+        }
+
+        /* Estrutura Geral de Seções */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--texto-suave);
+            font-size: 1.05rem;
+        }
+
+        /* AÇAÍ E SUCOS */
+        #acai-sucos {
+            background-color: var(--branco);
+        }
+
+        .tag-acai {
+            background-color: rgba(74, 21, 75, 0.1);
+            color: var(--roxo-acai);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--fundo-claro);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 28px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body h3 {
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+            color: var(--roxo-acai);
+        }
+
+        .card-body p {
+            color: var(--texto-suave);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .lista-itens {
+            list-style: none;
+            margin-bottom: 10px;
+            border-top: 1px solid #E5E5E5;
+            padding-top: 15px;
+        }
+
+        .lista-itens li {
+            font-size: 0.92rem;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .lista-itens li::before {
+            content: "✓";
+            color: var(--verde-fresco);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* FORMULÁRIO DE ORÇAMENTO */
+        #orcamento {
+            background-color: #F7F4F9;
+        }
+
+        .form-wrapper {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--branco);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 18px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--texto-escuro);
+        }
+
+        input, select, textarea {
+            padding: 12px 15px;
+            border: 1px solid #CCCCCC;
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            background: var(--branco);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--roxo-acai);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #25D366;
+            color: var(--branco);
+            font-size: 1.1rem;
+            padding: 16px;
+        }
+
+        .btn-submit:hover {
+            background-color: #1EBE5D;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #1A1A1A;
+            color: #BBBBBB;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--branco);
+        }
+
+        /* Botão Flutuante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-wrapper {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO / MENU -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">ERA <span>DO</span> GELO</a>
+            <ul class="nav-links">
+                <li><a href="#acai-sucos">Açaí & Sucos</a></li>
+                <li><a href="#orcamento" class="btn-nav">Eventos - Solicite Orçamento</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Açaí Cremoso e Sucos Naturais na Medida Certa</h1>
+            <p>Ingredientes selecionados, frutas frescas do dia e montagem prática para refrescar e dar energia ao seu dia ou evento.</p>
+            <div class="hero-buttons">
+                <a href="#acai-sucos" class="btn btn-acai">Ver Opções</a>
+                <a href="#orcamento" class="btn btn-secundario">Eventos - Solicite Orçamento</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AÇAÍ E SUCOS -->
+    <section id="acai-sucos">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag tag-acai">Refrescância & Energia</span>
+                <h2>Açaí & Sucos Naturais</h2>
+                <p>Ingredientes selecionados, frutas frescas do dia e montagem impecável com açaí cremoso e sucos naturais.</p>
+            </div>
+
+            <div class="grid-2">
+                <!-- Card 1 (Nova foto do Açaí Gourmet) -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80" alt="Frutas Frescas">
+                    <div class="card-body">
+                        <h3>Açaí Gourmet</h3>
+                        <p>Açaí cremoso de alta pureza servido na hora com uma bancada completa de acompanhamentos variados.</p>
+                        <ul class="lista-itens">
+                            <li>Açaí tradicional e zero açúcar</li>
+                            <li>Frutas frescas (banana, morango, kiwi)</li>
+                            <li>Granola, leite em pó, paçoca e caldas</li>
+                            <li>Atendente exclusivo servindo na hora</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&w=800&q=80" alt="Sucos Naturais">
+                    <div class="card-body">
+                        <h3>Sucos Naturais</h3>
+                        <p>Sucos 100% naturais extraídos da fruta, ideais para dias quentes, manhãs refrescantes e momentos de bem-estar.</p>
+                        <ul class="lista-itens">
+                            <li>Laranja, Abacaxi com Hortelã, Melancia</li>
+                            <li>Combinações naturais refrescantes</li>
+                            <li>Opções sem adição de açúcar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE ORÇAMENTO -->
+    <section id="orcamento">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag tag-acai">Atendimento Rápido</span>
+                <h2>Eventos - Solicite Orçamento</h2>
+                <p>Preencha os dados do seu evento abaixo e envie diretamente para o nosso WhatsApp para receber uma proposta personalizada.</p>
+            </div>
+
+            <div class="form-wrapper">
+                <form id="formOrcamento" onsubmit="enviarWhatsApp(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nome">Seu Nome *</label>
+                            <input type="text" id="nome" placeholder="Ex: Mariana Silva" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="servico">O que você deseja para o evento? *</label>
+                            <select id="servico" required>
+                                <option value="">Selecione uma opção...</option>
+                                <option value="Eventos - Açaí Gourmet">Açaí Gourmet</option>
+                                <option value="Eventos - Sucos Naturais">Sucos Naturais</option>
+                                <option value="Eventos - Combo Açaí + Sucos Naturais">Combo Açaí + Sucos Naturais</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="data">Data Prevista do Evento *</label>
+                            <input type="date" id="data" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="convidados">Quantidade / Convidados *</label>
+                            <input type="number" id="convidados" placeholder="Ex: 50" min="1" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="local">Cidade / Bairro do Evento *</label>
+                            <input type="text" id="local" placeholder="Ex: São José dos Campos - Jardim Aquarius" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="detalhes">Detalhes do Evento (opcional)</label>
+                            <textarea id="detalhes" rows="3" placeholder="Informe o tipo de evento, sabores preferidos, restrições ou observações..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit">Eventos - Solicite Orçamento via WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p><strong>ERA DO GELO — Açaí e Sucos Naturais</strong></p>
+        <p>Qualidade, frescor e praticidade em cada pedido.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">&copy; 2026 Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a href="https://wa.me/5512999999999?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20para%20eventos." target="_blank" class="whatsapp-float">
+        Falar no WhatsApp
+    </a>
+
+    <!-- SCRIPT PARA INTEGRAÇÃO COM WHATSAPP -->
+    <script>
+        function enviarWhatsApp(event) {
+            event.preventDefault();
+
+            // SUBSTITUA PELO NÚMERO DE WHATSAPP DA EMPRESA (com DDI 55 e DDD)
+            const telefoneEmpresa = "5512999999999";
+
+            const nome = document.getElementById("nome").value;
+            const servico = document.getElementById("servico").value;
+            const dataInput = document.getElementById("data").value;
+            const convidados = document.getElementById("convidados").value;
+            const local = document.getElementById("local").value;
+            const detalhes = document.getElementById("detalhes").value;
+
+            // Formatar data para o padrão brasileiro (DD/MM/AAAA)
+            const partesData = dataInput.split("-");
+            const dataFormatada = partesData.length === 3 ? `${partesData[2]}/${partesData[1]}/${partesData[0]}` : dataInput;
+
+            let mensagem = `Olá! Gostaria de solicitar um orçamento para eventos:
+
+`;
+            mensagem += `*Nome:* ${nome}
+`;
+            mensagem += `*Opção:* ${servico}
+`;
+            mensagem += `*Data do Evento:* ${dataFormatada}
+`;
+            mensagem += `*Quantidade/Convidados:* ${convidados}
+`;
+            mensagem += `*Local do Evento:* ${local}
+`;
+
+            if (detalhes.trim() !== "") {
+                mensagem += `*Observações:* ${detalhes}
+`;
+            }
+
+            const url = `https://wa.me/${telefoneEmpresa}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, "_blank");
+        }
+    </script>
+
+</body>
+</html>
